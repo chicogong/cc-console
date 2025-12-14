@@ -1,0 +1,245 @@
+{
+  "version": "1.0.0",
+  "items": [
+    {
+      "id": "filesystem",
+      "type": "mcp",
+      "name": "Filesystem",
+      "description": "Read, write, and manage files on your local system",
+      "tags": ["files", "core", "official"],
+      "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+      "install": {
+        "command": "claude mcp add filesystem -- npx -y @modelcontextprotocol/server-filesystem /path/to/directory",
+        "notes": "Replace /path/to/directory with the directory you want to expose"
+      }
+    },
+    {
+      "id": "github",
+      "type": "mcp",
+      "name": "GitHub",
+      "description": "Interact with GitHub repositories, issues, PRs, and more",
+      "tags": ["git", "github", "official"],
+      "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/github",
+      "install": {
+        "command": "claude mcp add github -- npx -y @modelcontextprotocol/server-github",
+        "notes": "Requires GITHUB_PERSONAL_ACCESS_TOKEN environment variable"
+      }
+    },
+    {
+      "id": "gitlab",
+      "type": "mcp",
+      "name": "GitLab",
+      "description": "Interact with GitLab repositories and CI/CD",
+      "tags": ["git", "gitlab", "official"],
+      "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/gitlab",
+      "install": {
+        "command": "claude mcp add gitlab -- npx -y @modelcontextprotocol/server-gitlab",
+        "notes": "Requires GITLAB_PERSONAL_ACCESS_TOKEN environment variable"
+      }
+    },
+    {
+      "id": "postgres",
+      "type": "mcp",
+      "name": "PostgreSQL",
+      "description": "Query and manage PostgreSQL databases",
+      "tags": ["database", "sql", "official"],
+      "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/postgres",
+      "install": {
+        "command": "claude mcp add postgres -- npx -y @modelcontextprotocol/server-postgres postgresql://user:pass@localhost/db",
+        "notes": "Replace connection string with your PostgreSQL database URL"
+      }
+    },
+    {
+      "id": "sqlite",
+      "type": "mcp",
+      "name": "SQLite",
+      "description": "Query and manage SQLite databases",
+      "tags": ["database", "sql", "official"],
+      "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/sqlite",
+      "install": {
+        "command": "claude mcp add sqlite -- npx -y @modelcontextprotocol/server-sqlite /path/to/database.db",
+        "notes": "Replace with your SQLite database path"
+      }
+    },
+    {
+      "id": "memory",
+      "type": "mcp",
+      "name": "Memory",
+      "description": "Persistent memory/knowledge graph for Claude",
+      "tags": ["memory", "knowledge", "official"],
+      "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+      "install": {
+        "command": "claude mcp add memory -- npx -y @modelcontextprotocol/server-memory",
+        "notes": "Stores memory in ~/.mcp-memory by default"
+      }
+    },
+    {
+      "id": "fetch",
+      "type": "mcp",
+      "name": "Fetch",
+      "description": "Fetch and process web content",
+      "tags": ["web", "http", "official"],
+      "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
+      "install": {
+        "command": "claude mcp add fetch -- npx -y @modelcontextprotocol/server-fetch",
+        "notes": "Fetches web pages and converts to markdown"
+      }
+    },
+    {
+      "id": "puppeteer",
+      "type": "mcp",
+      "name": "Puppeteer",
+      "description": "Browser automation and web scraping",
+      "tags": ["browser", "automation", "official"],
+      "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/puppeteer",
+      "install": {
+        "command": "claude mcp add puppeteer -- npx -y @modelcontextprotocol/server-puppeteer",
+        "notes": "Requires Chrome/Chromium installed"
+      }
+    },
+    {
+      "id": "brave-search",
+      "type": "mcp",
+      "name": "Brave Search",
+      "description": "Web search using Brave Search API",
+      "tags": ["search", "web", "official"],
+      "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/brave-search",
+      "install": {
+        "command": "claude mcp add brave-search -- npx -y @modelcontextprotocol/server-brave-search",
+        "notes": "Requires BRAVE_API_KEY environment variable"
+      }
+    },
+    {
+      "id": "google-maps",
+      "type": "mcp",
+      "name": "Google Maps",
+      "description": "Google Maps places, directions, and geocoding",
+      "tags": ["maps", "location", "official"],
+      "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/google-maps",
+      "install": {
+        "command": "claude mcp add google-maps -- npx -y @modelcontextprotocol/server-google-maps",
+        "notes": "Requires GOOGLE_MAPS_API_KEY environment variable"
+      }
+    },
+    {
+      "id": "slack",
+      "type": "mcp",
+      "name": "Slack",
+      "description": "Interact with Slack workspaces",
+      "tags": ["chat", "communication", "official"],
+      "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/slack",
+      "install": {
+        "command": "claude mcp add slack -- npx -y @modelcontextprotocol/server-slack",
+        "notes": "Requires SLACK_BOT_TOKEN and SLACK_TEAM_ID"
+      }
+    },
+    {
+      "id": "sentry",
+      "type": "mcp",
+      "name": "Sentry",
+      "description": "Query Sentry issues and error tracking",
+      "tags": ["monitoring", "errors", "official"],
+      "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/sentry",
+      "install": {
+        "command": "claude mcp add sentry -- npx -y @modelcontextprotocol/server-sentry",
+        "notes": "Requires SENTRY_AUTH_TOKEN environment variable"
+      }
+    },
+    {
+      "id": "sequential-thinking",
+      "type": "mcp",
+      "name": "Sequential Thinking",
+      "description": "Step-by-step reasoning and problem solving",
+      "tags": ["reasoning", "thinking", "official"],
+      "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking",
+      "install": {
+        "command": "claude mcp add sequential-thinking -- npx -y @modelcontextprotocol/server-sequential-thinking",
+        "notes": "No additional configuration required"
+      }
+    },
+    {
+      "id": "everything",
+      "type": "mcp",
+      "name": "Everything",
+      "description": "Test server with comprehensive tool examples",
+      "tags": ["testing", "demo", "official"],
+      "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/everything",
+      "install": {
+        "command": "claude mcp add everything -- npx -y @modelcontextprotocol/server-everything",
+        "notes": "Demo server for testing MCP features"
+      }
+    },
+    {
+      "id": "mcp-installer",
+      "type": "mcp",
+      "name": "MCP Installer",
+      "description": "Install and manage MCP servers",
+      "tags": ["meta", "installer", "community"],
+      "homepage": "https://github.com/anaisbetts/mcp-installer",
+      "install": {
+        "command": "claude mcp add mcp-installer -- npx -y @anthropics/mcp-installer",
+        "notes": "Helps install other MCP servers"
+      }
+    },
+    {
+      "id": "context7",
+      "type": "mcp",
+      "name": "Context7",
+      "description": "Up-to-date documentation for any library",
+      "tags": ["documentation", "search", "community"],
+      "homepage": "https://github.com/upstash/context7",
+      "install": {
+        "command": "claude mcp add context7 -- npx -y @upstash/context7-mcp",
+        "notes": "Provides real-time library documentation"
+      }
+    },
+    {
+      "id": "supabase",
+      "type": "mcp",
+      "name": "Supabase",
+      "description": "Manage Supabase projects and databases",
+      "tags": ["database", "supabase", "community"],
+      "homepage": "https://github.com/supabase-community/supabase-mcp",
+      "install": {
+        "command": "claude mcp add supabase -- npx -y @supabase/mcp-server-supabase",
+        "notes": "Requires Supabase access token"
+      }
+    },
+    {
+      "id": "firecrawl",
+      "type": "mcp",
+      "name": "Firecrawl",
+      "description": "Web scraping and crawling",
+      "tags": ["web", "scraping", "community"],
+      "homepage": "https://github.com/mendableai/firecrawl-mcp-server",
+      "install": {
+        "command": "claude mcp add firecrawl -- npx -y firecrawl-mcp",
+        "notes": "Requires FIRECRAWL_API_KEY"
+      }
+    },
+    {
+      "id": "playwright",
+      "type": "mcp",
+      "name": "Playwright",
+      "description": "Browser automation with Playwright",
+      "tags": ["browser", "automation", "community"],
+      "homepage": "https://github.com/executeautomation/mcp-playwright",
+      "install": {
+        "command": "claude mcp add playwright -- npx -y @anthropic/mcp-playwright",
+        "notes": "Requires Playwright browsers installed"
+      }
+    },
+    {
+      "id": "obsidian",
+      "type": "mcp",
+      "name": "Obsidian",
+      "description": "Access Obsidian vaults and notes",
+      "tags": ["notes", "knowledge", "community"],
+      "homepage": "https://github.com/smithery-ai/mcp-obsidian",
+      "install": {
+        "command": "claude mcp add obsidian -- npx -y mcp-obsidian /path/to/vault",
+        "notes": "Replace with your Obsidian vault path"
+      }
+    }
+  ]
+}
