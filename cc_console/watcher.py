@@ -156,46 +156,48 @@ class ConfigWatcher:
     def start(self):
         """
         启动文件监控。
-        
+
         开始监控配置文件的变化。
         """
         if self._observer is not None:
             logger.warning("监控器已在运行")
             return
-        
+
         self._observer = Observer()
         handler = ClaudeConfigHandler(self._on_change)
         self._handlers.append(handler)
-        
-        # 要监控的路径
+
+        # 要监控的路径（路径, 是否递归）
         watch_paths = []
-        
-        # 用户主目录（用于监控 ~/.claude.json）
+
+        # 用户主目录 - 只监控顶层，用于捕获 ~/.claude.json 变化
         if self.home.exists():
-            watch_paths.append(self.home)
-        
-        # Claude 配置目录
+            watch_paths.append((self.home, False))
+
+        # Claude 配置目录 - 递归监控 ~/.claude/skills、commands、agents
         if self.claude_home.exists():
-            watch_paths.append(self.claude_home)
-        
-        # 项目根目录（用于监控 .mcp.json）
+            watch_paths.append((self.claude_home, True))
+
+        # 项目根目录 - 只监控顶层，用于捕获 .mcp.json 变化
         if self.project_root.exists():
-            watch_paths.append(self.project_root)
-        
-        # 项目 .claude 目录
+            watch_paths.append((self.project_root, False))
+
+        # 项目 .claude 目录 - 递归监控 .claude/skills、commands、agents
         if self.project_claude.exists():
-            watch_paths.append(self.project_claude)
-        
+            watch_paths.append((self.project_claude, True))
+
         # 添加监控
-        for path in watch_paths:
+        success_count = 0
+        for path, recursive in watch_paths:
             try:
-                self._observer.schedule(handler, str(path), recursive=True)
-                logger.debug(f"添加监控路径: {path}")
+                self._observer.schedule(handler, str(path), recursive=recursive)
+                logger.debug(f"添加监控路径: {path} (递归={recursive})")
+                success_count += 1
             except Exception as e:
                 logger.warning(f"无法监控路径 {path}: {e}")
-        
+
         self._observer.start()
-        logger.info(f"文件监控已启动，监控 {len(watch_paths)} 个路径")
+        logger.info(f"文件监控已启动，成功监控 {success_count}/{len(watch_paths)} 个路径")
     
     def stop(self):
         """
