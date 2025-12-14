@@ -124,6 +124,37 @@ state: Optional[AppState] = None
 
 
 # =============================================================================
+# 主题管理
+# =============================================================================
+
+def get_theme() -> str:
+    """获取当前主题。"""
+    return app.storage.general.get("theme", "light")
+
+
+def set_theme(theme: str):
+    """设置主题。"""
+    app.storage.general["theme"] = theme
+
+
+def apply_theme():
+    """应用当前主题。"""
+    theme = get_theme()
+    if theme == "dark":
+        ui.dark_mode().enable()
+    else:
+        ui.dark_mode().disable()
+
+
+def toggle_theme():
+    """切换主题。"""
+    current = get_theme()
+    new_theme = "light" if current == "dark" else "dark"
+    set_theme(new_theme)
+    ui.navigate.reload()
+
+
+# =============================================================================
 # 页面：首页（Inventory）
 # =============================================================================
 
@@ -136,8 +167,8 @@ async def page_inventory():
     """
     global state
 
-    # 启用暗色模式
-    ui.dark_mode().enable()
+    # 应用主题
+    apply_theme()
 
     # 刷新数据
     if state:
@@ -154,7 +185,7 @@ async def page_inventory():
     ui.timer(2.0, check_auto_refresh)
 
     # 创建头部导航
-    create_header(active="首页")
+    create_header(active="首页", on_theme_toggle=toggle_theme)
     
     with ui.column().classes("w-full max-w-7xl mx-auto p-6 gap-6"):
         # =====================================================================
@@ -290,7 +321,8 @@ async def page_health():
     """
     global state
 
-    ui.dark_mode().enable()
+    # 应用主题
+    apply_theme()
 
     if state:
         await state.refresh()
@@ -305,7 +337,7 @@ async def page_health():
 
     ui.timer(2.0, check_auto_refresh)
 
-    create_header(active="健康")
+    create_header(active="健康", on_theme_toggle=toggle_theme)
     
     with ui.column().classes("w-full max-w-7xl mx-auto p-6 gap-6"):
         ui.label("MCP 健康检查").classes("text-2xl font-bold")
@@ -362,7 +394,8 @@ async def page_catalog():
     """
     global state
 
-    ui.dark_mode().enable()
+    # 应用主题
+    apply_theme()
 
     # 自动刷新检查器（每2秒检查一次）
     async def check_auto_refresh():
@@ -374,7 +407,7 @@ async def page_catalog():
 
     ui.timer(2.0, check_auto_refresh)
 
-    create_header(active="目录")
+    create_header(active="目录", on_theme_toggle=toggle_theme)
     
     catalog = state.catalog_manager.get_catalog() if state else None
     all_tags = state.catalog_manager.get_all_tags() if state else []
@@ -498,9 +531,10 @@ async def page_settings():
     """
     设置页面：应用配置和关于信息。
     """
-    ui.dark_mode().enable()
-    
-    create_header(active="设置")
+    # 应用主题
+    apply_theme()
+
+    create_header(active="设置", on_theme_toggle=toggle_theme)
     
     with ui.column().classes("w-full max-w-3xl mx-auto p-6 gap-6"):
         ui.label("设置").classes("text-2xl font-bold")

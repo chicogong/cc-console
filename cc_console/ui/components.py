@@ -39,13 +39,14 @@ SMALL_CLASSES = "text-xs text-gray-400"
 # 通用组件
 # =============================================================================
 
-def create_header(active: str = "", on_navigate: Optional[Callable] = None):
+def create_header(active: str = "", on_navigate: Optional[Callable] = None, on_theme_toggle: Optional[Callable] = None):
     """
     创建导航头部。
-    
+
     参数:
         active: 当前活动页面名称
         on_navigate: 导航回调函数
+        on_theme_toggle: 主题切换回调函数
     """
     with ui.header().classes("bg-gray-900 items-center justify-between px-8"):
         # Logo 和标题
@@ -53,9 +54,9 @@ def create_header(active: str = "", on_navigate: Optional[Callable] = None):
             ui.icon("hub", color="primary", size="md")
             ui.label("cc-console").classes("text-xl font-bold text-white")
             ui.label("Claude Code 扩展管理器").classes("text-sm text-gray-400 hidden md:block")
-        
-        # 导航按钮
-        with ui.row().classes("gap-2"):
+
+        # 导航按钮和主题切换
+        with ui.row().classes("gap-2 items-center"):
             navs = [
                 ("首页", "/", "home"),
                 ("健康", "/health", "monitor_heart"),
@@ -69,6 +70,13 @@ def create_header(active: str = "", on_navigate: Optional[Callable] = None):
                 ):
                     ui.icon(icon, size="sm")
                     ui.label(name).classes("ml-1 hidden sm:block")
+
+            # 主题切换按钮
+            if on_theme_toggle:
+                ui.button(
+                    icon="light_mode",
+                    on_click=on_theme_toggle
+                ).props("flat round color=white").tooltip("切换主题")
 
 
 def create_stat_card(
